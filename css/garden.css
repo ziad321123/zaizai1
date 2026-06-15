@@ -1,0 +1,336 @@
+/* ═══════════════════════════════════════════════════
+   MOON GARDEN — garden.css
+   Timer section + Rose Galaxy garden
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Scroll Container ────────────────────────── */
+.main-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* ─── Shared Section Base ─────────────────────── */
+.timer-section,
+.garden-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+}
+
+
+/* ═══════════════════════════════════════════════
+   TIMER SECTION
+   ═══════════════════════════════════════════════ */
+
+.timer-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 32px 24px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle shimmer overlay on the panel */
+.timer-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 210, 125, 0.04) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 6s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.timer-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--golden);
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.timer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.timer-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.timer-value {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--moon-white);
+  text-shadow: 0 0 20px var(--moon-glow);
+  min-width: 60px;
+  line-height: 1.2;
+}
+
+.timer-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(230, 230, 255, 0.5);
+  font-weight: 400;
+}
+
+.timer-quote {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: rgba(230, 230, 255, 0.7);
+  font-style: italic;
+  line-height: 1.6;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+
+/* ═══════════════════════════════════════════════
+   GARDEN SECTION — Rose Galaxy
+   ═══════════════════════════════════════════════ */
+
+.garden-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--golden);
+  text-shadow: 0 0 30px var(--golden-glow);
+  margin-bottom: 8px;
+}
+
+.garden-subtitle {
+  font-size: 0.9rem;
+  color: rgba(230, 230, 255, 0.5);
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+
+/* ─── 3D Rose Galaxy ──────────────────────────── */
+.rose-galaxy {
+  width: 300px;
+  height: 300px;
+  position: relative;
+  perspective: 600px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .rose-galaxy {
+    width: 500px;
+    height: 500px;
+  }
+}
+
+.rose-orbit {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: roseOrbitSpin 30s linear infinite;
+  will-change: transform;
+}
+
+@keyframes roseOrbitSpin {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+/* ─── Individual Rose Item ────────────────────── */
+.rose-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70px;
+  height: 90px;
+  margin: -45px 0 0 -35px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 3D circular positioning — 8 roses at 45° intervals */
+.rose-item:nth-child(1) { transform: rotateY(0deg)   translateZ(130px); }
+.rose-item:nth-child(2) { transform: rotateY(45deg)  translateZ(130px); }
+.rose-item:nth-child(3) { transform: rotateY(90deg)  translateZ(130px); }
+.rose-item:nth-child(4) { transform: rotateY(135deg) translateZ(130px); }
+.rose-item:nth-child(5) { transform: rotateY(180deg) translateZ(130px); }
+.rose-item:nth-child(6) { transform: rotateY(225deg) translateZ(130px); }
+.rose-item:nth-child(7) { transform: rotateY(270deg) translateZ(130px); }
+.rose-item:nth-child(8) { transform: rotateY(315deg) translateZ(130px); }
+
+@media (min-width: 768px) {
+  .rose-item:nth-child(1) { transform: rotateY(0deg)   translateZ(200px); }
+  .rose-item:nth-child(2) { transform: rotateY(45deg)  translateZ(200px); }
+  .rose-item:nth-child(3) { transform: rotateY(90deg)  translateZ(200px); }
+  .rose-item:nth-child(4) { transform: rotateY(135deg) translateZ(200px); }
+  .rose-item:nth-child(5) { transform: rotateY(180deg) translateZ(200px); }
+  .rose-item:nth-child(6) { transform: rotateY(225deg) translateZ(200px); }
+  .rose-item:nth-child(7) { transform: rotateY(270deg) translateZ(200px); }
+  .rose-item:nth-child(8) { transform: rotateY(315deg) translateZ(200px); }
+}
+
+.rose-item:active {
+  transform: scale(1.15);
+}
+
+/* ─── Rose Bloom (emoji) ──────────────────────── */
+.rose-bloom {
+  font-size: 2.5rem;
+  text-align: center;
+  filter: drop-shadow(0 0 10px var(--rose-glow));
+  animation: float 4s ease-in-out infinite;
+  transition: all 0.3s ease;
+  will-change: transform;
+  line-height: 1;
+}
+
+/* Stagger animation delays for organic feel */
+.rose-item:nth-child(1) .rose-bloom { animation-delay: 0s; }
+.rose-item:nth-child(2) .rose-bloom { animation-delay: 0.5s; }
+.rose-item:nth-child(3) .rose-bloom { animation-delay: 1.0s; }
+.rose-item:nth-child(4) .rose-bloom { animation-delay: 1.5s; }
+.rose-item:nth-child(5) .rose-bloom { animation-delay: 2.0s; }
+.rose-item:nth-child(6) .rose-bloom { animation-delay: 0.3s; }
+.rose-item:nth-child(7) .rose-bloom { animation-delay: 0.8s; }
+.rose-item:nth-child(8) .rose-bloom { animation-delay: 1.3s; }
+
+/* ─── Rose Glow Layer ─────────────────────────── */
+.rose-glow {
+  position: absolute;
+  inset: -10px;
+  background: radial-gradient(circle, var(--rose-glow), transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: pulse 3s ease-in-out infinite;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.rose-item:hover .rose-glow,
+.rose-item:active .rose-glow {
+  opacity: 1;
+}
+
+/* ─── Rose Label ──────────────────────────────── */
+.rose-label {
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  color: var(--golden);
+  text-align: center;
+  margin-top: 4px;
+  white-space: nowrap;
+  text-shadow: 0 0 8px var(--golden-glow);
+  letter-spacing: 1px;
+}
+
+/* ─── Rose Particles Container ────────────────── */
+.rose-particles-container {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* ─── Swipe Hint ──────────────────────────────── */
+.swipe-hint {
+  font-size: 0.8rem;
+  color: rgba(230, 230, 255, 0.3);
+  margin-top: 24px;
+  animation: fadeInOut 3s ease-in-out infinite;
+  letter-spacing: 1px;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.7; }
+}
+
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE ENHANCEMENTS
+   ═══════════════════════════════════════════════ */
+
+@media (min-width: 768px) {
+  .timer-panel {
+    max-width: 480px;
+    padding: 40px 32px;
+  }
+
+  .timer-title {
+    font-size: 1.5rem;
+  }
+
+  .timer-value {
+    font-size: 3rem;
+  }
+
+  .timer-label {
+    font-size: 0.8rem;
+  }
+
+  .timer-quote {
+    font-size: 1.1rem;
+    max-width: 380px;
+  }
+
+  .garden-title {
+    font-size: 2.5rem;
+  }
+
+  .garden-subtitle {
+    font-size: 1rem;
+  }
+
+  .rose-bloom {
+    font-size: 3rem;
+  }
+
+  .rose-label {
+    font-size: 0.85rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .timer-panel {
+    max-width: 540px;
+    padding: 48px 40px;
+  }
+
+  .timer-value {
+    font-size: 3.5rem;
+  }
+}

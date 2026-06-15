@@ -1,0 +1,407 @@
+/* ═══════════════════════════════════════════════════
+   MOON GARDEN — main.css
+   Core reset, variables, screen system, typography,
+   animations, utilities, and responsive framework.
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Reset ───────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Design Tokens ───────────────────────────── */
+:root {
+  --midnight:      #0b0f1a;
+  --midnight-deep: #060810;
+  --moon-white:    #e6e6ff;
+  --moon-glow:     rgba(230, 230, 255, 0.3);
+  --rose-pink:     #ff4d88;
+  --rose-glow:     rgba(255, 77, 136, 0.4);
+  --golden:        #ffd27d;
+  --golden-glow:   rgba(255, 210, 125, 0.4);
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing scale */
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 16px;
+  --sp-lg: 24px;
+  --sp-xl: 32px;
+  --sp-2xl: 48px;
+}
+
+/* ─── Base ────────────────────────────────────── */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--midnight);
+  color: var(--moon-white);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ─── Screen System ───────────────────────────── */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.05);
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  will-change: opacity, transform;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: all;
+  z-index: 10;
+}
+
+/* ─── Global Moon ─────────────────────────────── */
+.global-moon {
+  position: fixed;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffde7, var(--moon-white), rgba(230,230,255,0.3));
+  transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 5; /* Between background and screen content */
+  pointer-events: none;
+  will-change: transform, width, height, box-shadow, top, left, opacity;
+}
+
+.moon-hidden {
+  opacity: 0;
+  width: 0px;
+  height: 0px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.moon-door {
+  opacity: 1;
+  width: 200px;
+  height: 200px;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 60px var(--moon-glow), 0 0 120px rgba(230,230,255,0.2);
+  animation: float 6s ease-in-out infinite;
+}
+@media(min-width:768px) {
+  .moon-door { width: 300px; height: 300px; }
+}
+
+.moon-main {
+  opacity: 0.3;
+  width: 150px;
+  height: 150px;
+  top: -50px;
+  left: -50px;
+  transform: translate(0, 0);
+  box-shadow: 0 0 40px var(--moon-glow);
+}
+
+.moon-memory {
+  opacity: 0.5;
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 80px var(--moon-glow);
+}
+
+.moon-finale {
+  opacity: 0.2;
+  width: 100px;
+  height: 100px;
+  top: auto;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 30px var(--moon-glow);
+}
+
+.moon-success {
+  opacity: 1;
+  width: 150px;
+  height: 150px;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 80px var(--moon-glow), 0 0 160px rgba(230,230,255,0.15);
+  animation: successMoonPulse 3s ease-in-out infinite;
+}
+@media(min-width:768px) {
+  .moon-success { width: 250px; height: 250px; }
+}
+
+@keyframes successMoonPulse {
+  0%, 100% { box-shadow: 0 0 80px var(--moon-glow); }
+  50% { box-shadow: 0 0 120px var(--moon-glow), 0 0 200px rgba(230,230,255,0.2); }
+}
+
+
+/* ─── Particle Canvas ─────────────────────────── */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ─── Language Toggle ─────────────────────────── */
+#lang-toggle {
+  position: fixed;
+  top: var(--sp-md);
+  right: var(--sp-md);
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 8px 16px;
+  color: var(--moon-white);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 1px;
+}
+
+#lang-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+#lang-toggle:active {
+  transform: scale(0.95);
+}
+
+/* ─── Language Switching ──────────────────────── */
+.lang-fil {
+  display: none !important;
+}
+
+body.fil .lang-en {
+  display: none !important;
+}
+
+body.fil .lang-fil {
+  display: block !important;
+}
+
+body.fil span.lang-fil {
+  display: inline !important;
+}
+
+/* ─── Audio Indicator ─────────────────────────── */
+#audio-indicator {
+  position: fixed;
+  top: var(--sp-md);
+  left: var(--sp-md);
+  z-index: 1000;
+  font-size: 20px;
+  opacity: 0.6;
+  animation: pulse 2s ease-in-out infinite;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* ─── Typography ──────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.3rem; }
+
+p {
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ─── Glassmorphism Utility ───────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+/* ─── Selection ───────────────────────────────── */
+::selection {
+  background: rgba(255, 77, 136, 0.3);
+  color: var(--moon-white);
+}
+
+/* ═══════════════════════════════════════════════
+   KEYFRAME ANIMATIONS
+   All using transform / opacity for GPU acceleration
+   ═══════════════════════════════════════════════ */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+@keyframes glow {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.3); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes typewriter {
+  from { max-width: 0; }
+  to   { max-width: 100%; }
+}
+
+@keyframes heartbeatGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--rose-glow);
+    transform: scale(1);
+  }
+  25% {
+    box-shadow: 0 0 35px var(--rose-glow), 0 0 60px rgba(255, 77, 136, 0.2);
+    transform: scale(1.06);
+  }
+  35% {
+    box-shadow: 0 0 20px var(--rose-glow);
+    transform: scale(1);
+  }
+  45% {
+    box-shadow: 0 0 40px var(--rose-glow), 0 0 70px rgba(255, 77, 136, 0.25);
+    transform: scale(1.08);
+  }
+  55% {
+    box-shadow: 0 0 20px var(--rose-glow);
+    transform: scale(1);
+  }
+}
+
+/* ─── Utility Classes ─────────────────────────── */
+.fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE — Mobile-First Breakpoints
+   ═══════════════════════════════════════════════ */
+
+/* Tablet */
+@media (min-width: 768px) {
+  h1 { font-size: 2.8rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.6rem; }
+
+  #lang-toggle {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  h1 { font-size: 3.2rem; }
+  h2 { font-size: 2.4rem; }
+  h3 { font-size: 1.8rem; }
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR — Thin, Dark, Magical
+   ═══════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 230, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 230, 255, 0.3);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(230, 230, 255, 0.15) transparent;
+}
+
+/* ═══════════════════════════════════════════════
+   REDUCED MOTION — Accessibility
+   ═══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,427 @@
+/* ═══════════════════════════════════════════════════
+   MOON GARDEN — finale.css
+   Finale screen (Love Meter) + Success screen
+   ═══════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════════════
+   FINALE SCREEN — Love Meter
+   ═══════════════════════════════════════════════ */
+
+.finale-container {
+  text-align: center;
+  padding: 24px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.finale-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--golden);
+  text-shadow: 0 0 30px var(--golden-glow);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.finale-subtitle {
+  color: rgba(230, 230, 255, 0.6);
+  margin-bottom: 40px;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+/* ─── Love Meter ──────────────────────────────── */
+.love-meter {
+  margin-bottom: 32px;
+}
+
+.love-meter-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin-bottom: 16px;
+  overflow: visible;
+}
+
+/* Range slider — invisible but functional */
+#love-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Webkit thumb */
+#love-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--rose-pink);
+  box-shadow: 0 0 20px var(--rose-glow), 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  border: 4px solid white;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  will-change: transform;
+}
+
+#love-slider::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px var(--rose-glow), 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Firefox thumb */
+#love-slider::-moz-range-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--rose-pink);
+  box-shadow: 0 0 20px var(--rose-glow);
+  cursor: pointer;
+  border: 3px solid white;
+}
+
+/* Firefox track */
+#love-slider::-moz-range-track {
+  background: transparent;
+  border: none;
+  height: 8px;
+}
+
+/* Gradient fill bar */
+#love-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose-pink), var(--golden));
+  border-radius: 4px;
+  transition: width 0.1s ease;
+  pointer-events: none;
+  width: 0%;
+}
+
+/* Decorative hearts along track */
+.love-hearts {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  font-size: 0.8rem;
+  opacity: 0.3;
+  padding: 0 5%;
+}
+
+/* ─── Love Percentage Display ─────────────────── */
+.love-percentage {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--rose-pink), var(--golden));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+/* ─── Love Reaction Text ──────────────────────── */
+#love-reaction {
+  font-size: 1.2rem;
+  color: var(--moon-white);
+  min-height: 2em;
+  transition: opacity 0.3s ease;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* ─── Submit Button ───────────────────────────── */
+.love-submit {
+  margin-top: 32px;
+  padding: 16px 48px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--rose-pink), #ff6b9d);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px var(--rose-glow);
+  position: relative;
+  min-height: 48px;
+  min-width: 48px;
+  will-change: transform, box-shadow;
+}
+
+.love-submit:hover {
+  box-shadow: 0 6px 30px var(--rose-glow), 0 0 40px rgba(255, 77, 136, 0.25);
+  transform: translateY(-2px);
+}
+
+.love-submit:active {
+  transform: scale(0.95);
+}
+
+/* Evading submit (runs away if value < 100) */
+.love-submit.evading {
+  transition: all 0.2s ease;
+}
+
+/* ─── Finale Toast ────────────────────────────── */
+.finale-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--golden);
+  padding: 16px 32px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 100;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 210, 125, 0.15);
+  max-width: 90vw;
+  text-align: center;
+}
+
+.finale-toast.visible {
+  opacity: 1;
+}
+
+
+/* ═══════════════════════════════════════════════
+   SUCCESS SCREEN
+   ═══════════════════════════════════════════════ */
+
+/* Fireworks canvas */
+#success-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Scene wrapper */
+.success-scene {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  padding: 24px;
+}
+
+/* ─── Giant Glowing Moon ──────────────────────── */
+.success-moon {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fffde7 0%,
+    var(--moon-white) 50%,
+    rgba(230, 230, 255, 0.6) 100%
+  );
+  margin: 0 auto 32px;
+  box-shadow:
+    0 0 80px var(--moon-glow),
+    0 0 160px rgba(230, 230, 255, 0.15);
+  animation: successMoonPulse 3s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+@media (min-width: 768px) {
+  .success-moon {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@keyframes successMoonPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 80px var(--moon-glow),
+      0 0 160px rgba(230, 230, 255, 0.15);
+  }
+  50% {
+    box-shadow:
+      0 0 120px var(--moon-glow),
+      0 0 200px rgba(230, 230, 255, 0.2),
+      0 0 300px rgba(230, 230, 255, 0.08);
+  }
+}
+
+/* ─── Success Message ─────────────────────────── */
+.success-message {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.success-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--rose-pink);
+  margin-bottom: 24px;
+  text-shadow: 0 0 20px var(--rose-glow);
+  animation: fadeInUp 0.8s ease forwards;
+  line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+  .success-title {
+    font-size: 2.8rem;
+  }
+}
+
+.success-quote-1,
+.success-quote-2 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--moon-white);
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  line-height: 1.6;
+}
+
+.success-quote-1 {
+  animation-delay: 0.5s;
+}
+
+.success-quote-2 {
+  animation-delay: 1s;
+  font-style: italic;
+  color: rgba(230, 230, 255, 0.8);
+}
+
+/* ─── Floating Hearts ─────────────────────────── */
+.success-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  color: var(--rose-pink);
+  animation: heartFloat 4s ease-in forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+  font-size: 1.5rem;
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(100vh) scale(0.5);
+  }
+  15% {
+    opacity: 0.8;
+    transform: translateY(70vh) scale(1);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) scale(0.8);
+  }
+}
+
+/* Stagger floating hearts */
+.floating-heart:nth-child(1)  { left: 5%;  animation-delay: 0s;   font-size: 1.2rem; }
+.floating-heart:nth-child(2)  { left: 15%; animation-delay: 0.3s; font-size: 1.8rem; }
+.floating-heart:nth-child(3)  { left: 25%; animation-delay: 0.6s; font-size: 1.4rem; }
+.floating-heart:nth-child(4)  { left: 35%; animation-delay: 0.9s; font-size: 2rem; }
+.floating-heart:nth-child(5)  { left: 45%; animation-delay: 1.2s; font-size: 1.6rem; }
+.floating-heart:nth-child(6)  { left: 55%; animation-delay: 0.4s; font-size: 1.3rem; }
+.floating-heart:nth-child(7)  { left: 65%; animation-delay: 0.7s; font-size: 1.9rem; }
+.floating-heart:nth-child(8)  { left: 75%; animation-delay: 1.0s; font-size: 1.5rem; }
+.floating-heart:nth-child(9)  { left: 85%; animation-delay: 0.2s; font-size: 1.7rem; }
+.floating-heart:nth-child(10) { left: 92%; animation-delay: 0.8s; font-size: 1.4rem; }
+.floating-heart:nth-child(11) { left: 10%; animation-delay: 1.5s; font-size: 1.6rem; }
+.floating-heart:nth-child(12) { left: 30%; animation-delay: 1.8s; font-size: 2.1rem; }
+.floating-heart:nth-child(13) { left: 50%; animation-delay: 2.0s; font-size: 1.3rem; }
+.floating-heart:nth-child(14) { left: 70%; animation-delay: 2.3s; font-size: 1.8rem; }
+.floating-heart:nth-child(15) { left: 90%; animation-delay: 2.5s; font-size: 1.5rem; }
+
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE ENHANCEMENTS
+   ═══════════════════════════════════════════════ */
+
+@media (min-width: 768px) {
+  .finale-container {
+    max-width: 500px;
+  }
+
+  .finale-title {
+    font-size: 2.5rem;
+  }
+
+  .finale-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .love-percentage {
+    font-size: 4rem;
+  }
+
+  #love-reaction {
+    font-size: 1.4rem;
+  }
+
+  .love-submit {
+    padding: 18px 56px;
+    font-size: 1.2rem;
+  }
+
+  .success-scene {
+    padding: 40px;
+  }
+
+  .success-quote-1,
+  .success-quote-2 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .finale-container {
+    max-width: 560px;
+  }
+
+  .love-percentage {
+    font-size: 5rem;
+  }
+
+  .success-message {
+    max-width: 600px;
+  }
+}

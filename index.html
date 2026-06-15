@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Moon Garden — a cinematic romantic storytelling experience. A magical interactive gift under the moonlight." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <title>Moon Garden 🌙</title>
+
+  <!-- Favicon: Moon Emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    /* Prevent FOUC during load */
+    body { opacity: 0; transition: opacity 0.5s ease; background: #0b0f1a; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/gate.css" />
+  <link rel="stylesheet" href="css/garden.css" />
+  <link rel="stylesheet" href="css/memory.css" />
+  <link rel="stylesheet" href="css/finale.css" />
+</head>
+<body class="en">
+
+  <!-- Audio Source -->
+  <audio id="bg-music" src="assets/audio/tibok.mp3" loop></audio>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- GLOBAL ELEMENTS                             -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <!-- Full-screen particle / star canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Global Moon Character -->
+  <div id="global-moon" class="global-moon moon-hidden"></div>
+
+  <!-- Language toggle (EN ↔ FIL) -->
+  <button id="lang-toggle" aria-label="Toggle language">
+    <span class="lang-en">EN</span>
+    <span class="lang-fil">FIL</span>
+  </button>
+
+  <!-- Audio indicator -->
+  <div id="audio-indicator" aria-label="Music playing">♪</div>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 1 — GATE                            -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div id="screen-gate" class="screen active">
+    <div class="gate-container">
+      <h1 class="gate-title">
+        <span class="lang-en">Before entering Moon Garden…</span>
+        <span class="lang-fil">Bago pumasok sa Moon Garden…</span>
+      </h1>
+
+      <p class="gate-question">
+        <span class="lang-en">Do you love Ziad?</span>
+        <span class="lang-fil">Mahal mo ba si Ziad?</span>
+      </p>
+
+      <div class="gate-buttons">
+        <button id="btn-yes" class="gate-btn gate-btn-yes">
+          <span class="lang-en">❤️ Yes, of course</span>
+          <span class="lang-fil">❤️ Oo, syempre</span>
+        </button>
+        <button id="btn-no" class="gate-btn gate-btn-no">
+          <span class="lang-en">💔 No</span>
+          <span class="lang-fil">💔 Hindi</span>
+        </button>
+      </div>
+
+      <div id="gate-toast" class="gate-toast" role="alert" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 2 — DOOR                            -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div id="screen-door" class="screen">
+    <div id="door-scene" class="door-scene">
+
+      <!-- Drifting clouds -->
+      <div class="door-clouds">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+      </div>
+
+      <!-- Double-door frame -->
+      <div id="door-frame" class="door-frame">
+        <div id="door-left" class="door-half door-left"></div>
+        <div id="door-right" class="door-half door-right">
+          <div class="door-handle"></div>
+        </div>
+      </div>
+
+      <!-- White light flash on open -->
+      <div id="door-light" class="door-light"></div>
+
+      <!-- Floating stars -->
+      <div class="door-stars">
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+      </div>
+
+      <!-- Welcome text -->
+      <p class="door-text">
+        <span class="lang-en">Welcome to Moon Garden</span>
+        <span class="lang-fil">Maligayang pagdating sa Moon Garden</span>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 3 — MAIN (Timer + Garden)           -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div id="screen-main" class="screen">
+    <div class="main-scroll">
+
+      <!-- Timer Section -->
+      <section class="timer-section">
+        <div class="timer-panel glass">
+          <h2 class="timer-title">
+            <span class="lang-en">Our Love Story</span>
+            <span class="lang-fil">Ang Ating Kwento ng Pag-ibig</span>
+          </h2>
+
+          <div class="timer-grid">
+            <div class="timer-unit">
+              <span class="timer-value" id="timer-days">000</span>
+              <span class="timer-label">
+                <span class="lang-en">Days</span>
+                <span class="lang-fil">Araw</span>
+              </span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="timer-hours">00</span>
+              <span class="timer-label">
+                <span class="lang-en">Hours</span>
+                <span class="lang-fil">Oras</span>
+              </span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="timer-minutes">00</span>
+              <span class="timer-label">
+                <span class="lang-en">Minutes</span>
+                <span class="lang-fil">Minuto</span>
+              </span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="timer-seconds">00</span>
+              <span class="timer-label">
+                <span class="lang-en">Seconds</span>
+                <span class="lang-fil">Segundo</span>
+              </span>
+            </div>
+          </div>
+
+          <p class="timer-quote">
+            <span class="lang-en">Every second with you became a memory worth keeping.</span>
+            <span class="lang-fil">Bawat segundo kasama ka ay naging alaala na worth tandaan.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Garden Section -->
+      <section class="garden-section">
+        <h2 class="garden-title">
+          <span class="lang-en">Moon Garden</span>
+          <span class="lang-fil">Moon Garden</span>
+        </h2>
+        <p class="garden-subtitle">
+          <span class="lang-en">Tap a rose to unlock a memory</span>
+          <span class="lang-fil">Pindutin ang isang rosas para makita ang alaala</span>
+        </p>
+
+        <div id="rose-galaxy" class="rose-galaxy">
+          <div class="rose-orbit" id="rose-orbit">
+
+            <div class="rose-item" data-rose="1">
+              <div class="rose-bloom">🌹</div>
+              <div class="rose-glow"></div>
+              <div class="rose-label">🌹 I</div>
+              <div class="rose-particles-container"></div>
+            </div>
+
+            <div class="rose-item" data-rose="2">
+              <div class="rose-bloom">🌹</div>
+              <div class="rose-glow"></div>
+              <div class="rose-label">🌹 II</div>
+              <div class="rose-particles-container"></div>
+            </div>
+
+            <div class="rose-item" data-rose="3">
+              <div class="rose-bloom">🌹</div>
+              <div class="rose-glow"></div>
+              <div class="rose-label">🌹 III</div>
+              <div class="rose-particles-container"></div>
+            </div>
+
+            <div class="rose-item" data-rose="4">
+              <div class="rose-bloom">🌹</div>
+              <div class="rose-glow"></div>
+              <div class="rose-label">🌹 IV</div>
+              <div class="rose-particles-container"></div>
+            </div>
+
+            <div class="rose-item" data-rose="5">
+              <div class="rose-bloom">🌹</div>
+              <div class="rose-glow"></div>
+              <div class="rose-label">🌹 V</div>
+              <div class="rose-particles-container"></div>
+            </div>
+
+            <div class="rose-item" data-rose="6">
+              <div class="rose-bloom">🌹</div>
+              <div class="rose-glow"></div>
+              <div class="rose-label">🌹 VI</div>
+              <div class="rose-particles-container"></div>
+            </div>
+
+            <div class="rose-item" data-rose="7">
+              <div class="rose-bloom">🌹</div>
+              <div class="rose-glow"></div>
+              <div class="rose-label">🌹 VII</div>
+              <div class="rose-particles-container"></div>
+            </div>
+
+            <div class="rose-item" data-rose="8">
+              <div class="rose-bloom">🌹</div>
+              <div class="rose-glow"></div>
+              <div class="rose-label">🌹 VIII</div>
+              <div class="rose-particles-container"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <p class="garden-hint" style="margin-top: 40px; font-size: 1.1rem; color: var(--rose-pink); text-shadow: 0 0 10px var(--rose-glow); text-align: center; max-width: 80%; line-height: 1.5; font-family: var(--font-serif); font-weight: 700; opacity: 0.9;">
+          <span class="lang-en">Complete the memories until the end to unlock the surprise</span>
+          <span class="lang-fil">Tapusin ang mga alaala hanggang dulo para makita ang sorpresa</span>
+        </p>
+
+        <p class="swipe-hint">
+          <span class="lang-en">← Swipe to explore →</span>
+          <span class="lang-fil">← Mag-swipe para tumingin →</span>
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 4 — MEMORY                          -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div id="screen-memory" class="screen">
+    <canvas id="memory-canvas"></canvas>
+
+    <div id="memory-container" class="memory-container">
+      <div class="memory-header">
+        <button id="memory-back" class="memory-back">
+          <span class="lang-en">← Back to Garden</span>
+          <span class="lang-fil">← Balik sa Garden</span>
+        </button>
+        <span class="memory-rose-number" id="memory-rose-number"></span>
+      </div>
+
+      <div class="memory-hero" id="memory-hero">
+        <!-- Hero illustration loaded dynamically -->
+      </div>
+
+      <div class="memory-content" id="memory-content">
+        <h2 class="memory-title" id="memory-title"></h2>
+        <div class="memory-text" id="memory-text">
+          <!-- Dynamic content injected by JS -->
+        </div>
+      </div>
+
+      <div class="memory-footer" id="memory-footer"></div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 5 — FINALE                          -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div id="screen-finale" class="screen">
+    <div class="finale-container">
+      <h2 class="finale-title">
+        <span class="lang-en">FINAL CHALLENGE</span>
+        <span class="lang-fil">HULING PAGSUBOK</span>
+      </h2>
+      <p class="finale-subtitle">
+        <span class="lang-en">How much do you love Ziad?</span>
+        <span class="lang-fil">Gaano mo kamahal si Ziad?</span>
+      </p>
+
+      <div class="love-meter">
+        <div class="love-meter-track">
+          <input id="love-slider" type="range" min="0" max="100" value="0" aria-label="Love meter slider" />
+          <div class="love-meter-fill" id="love-fill"></div>
+          <div class="love-hearts">
+            <span>💗</span>
+            <span>💖</span>
+            <span>💝</span>
+          </div>
+        </div>
+        <div class="love-percentage" id="love-percentage">0%</div>
+      </div>
+
+      <p class="love-reaction" id="love-reaction">
+        <span class="lang-en">Hmm…</span>
+        <span class="lang-fil">Hmm…</span>
+      </p>
+
+      <button id="love-submit" class="love-submit">
+        <span class="lang-en">Submit ❤️</span>
+        <span class="lang-fil">I-submit ❤️</span>
+      </button>
+
+      <div id="finale-toast" class="finale-toast" role="alert" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 6 — SUCCESS                         -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div id="screen-success" class="screen">
+    <canvas id="success-canvas"></canvas>
+
+    <div class="success-scene" id="success-scene">
+      <div class="success-message">
+        <h1 class="success-title">
+          <span class="lang-en">Happy Belated Birthday, Zaizai ❤️</span>
+          <span class="lang-fil">Belated Happy Birthday, Zaizai ❤️</span>
+        </h1>
+        <p class="success-quote-1">
+          <span class="lang-en">I wished to talk to the moon…</span>
+          <span class="lang-fil">Nais kong kausapin ang buwan…</span>
+        </p>
+        <p class="success-quote-2">
+          <span class="lang-en">I never expected the moon would answer back.</span>
+          <span class="lang-fil">Hindi ko inakala na sasagutin ako ng buwan.</span>
+        </p>
+      </div>
+
+      <div class="success-hearts">
+        <!-- Floating hearts injected by JS -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCRIPTS                                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <script src="js/particles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/gate.js"></script>
+  <script src="js/garden.js"></script>
+  <script src="js/memory.js"></script>
+  <script src="js/finale.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

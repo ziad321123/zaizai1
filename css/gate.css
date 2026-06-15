@@ -1,0 +1,436 @@
+/* ═══════════════════════════════════════════════════
+   MOON GARDEN — gate.css
+   Screen 1: Gate (love question)
+   Screen 2: Door (magical entrance)
+   ═══════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════
+   GATE SCREEN
+   ═══════════════════════════════════════════════ */
+
+.gate-container {
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.gate-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--golden);
+  margin-bottom: 24px;
+  animation: fadeInUp 1s ease forwards;
+  letter-spacing: 0.5px;
+}
+
+.gate-question {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--moon-white);
+  margin-bottom: 40px;
+  animation: fadeInUp 1.2s ease forwards;
+  text-shadow: 0 0 20px var(--moon-glow);
+  line-height: 1.4;
+}
+
+.gate-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  margin-top: 10vh;
+}
+
+/* Shared button base */
+.gate-btn {
+  padding: 16px 48px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 220px;
+  min-height: 48px;
+  font-family: var(--font-sans);
+  will-change: transform, box-shadow;
+  letter-spacing: 0.3px;
+}
+
+/* YES button */
+.gate-btn-yes {
+  background: linear-gradient(135deg, var(--rose-pink), #ff6b9d);
+  color: white;
+  box-shadow: 0 4px 20px var(--rose-glow);
+}
+
+.gate-btn-yes:hover {
+  box-shadow: 0 6px 30px var(--rose-glow), 0 0 40px rgba(255, 77, 136, 0.25);
+  transform: translateY(-2px);
+}
+
+.gate-btn-yes:active {
+  transform: scale(0.95);
+}
+
+/* NO button */
+.gate-btn-no {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--moon-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gate-btn-no:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.gate-btn-no.evading {
+  transition: none; /* instant teleport */
+}
+
+/* Toast notification */
+.gate-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--golden);
+  padding: 16px 32px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 100;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 210, 125, 0.15);
+  max-width: 90vw;
+  text-align: center;
+}
+
+.gate-toast.visible {
+  opacity: 1;
+}
+
+
+/* ═══════════════════════════════════════════════
+   DOOR SCREEN
+   ═══════════════════════════════════════════════ */
+
+.door-scene {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(15, 20, 40, 1), var(--midnight));
+  transition: transform 3.5s cubic-bezier(0.5, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.door-scene.opening-zoom {
+  transform: scale(6); /* Huge zoom into the door */
+}
+
+/* ─── Giant Moon ──────────────────────────────── */
+.door-moon {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fffde7 0%,
+    var(--moon-white) 50%,
+    rgba(230, 230, 255, 0.3) 100%
+  );
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 60px var(--moon-glow),
+    0 0 120px rgba(230, 230, 255, 0.2),
+    inset 0 0 30px rgba(255, 253, 231, 0.3);
+  animation: float 6s ease-in-out infinite;
+  z-index: 1;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .door-moon {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* ─── Drifting Clouds ─────────────────────────── */
+.door-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(230, 230, 255, 0.08);
+  border-radius: 50%;
+  filter: blur(20px);
+  will-change: transform;
+}
+
+.cloud-1 {
+  width: 300px;
+  height: 80px;
+  top: 20%;
+  left: -300px;
+  animation: cloudDrift 25s linear infinite;
+}
+
+.cloud-2 {
+  width: 400px;
+  height: 100px;
+  top: 40%;
+  left: -400px;
+  animation: cloudDrift 35s linear infinite 5s;
+}
+
+.cloud-3 {
+  width: 250px;
+  height: 60px;
+  top: 60%;
+  left: -250px;
+  animation: cloudDrift 30s linear infinite 10s;
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 400px)); }
+}
+
+/* ─── Door Frame ──────────────────────────────── */
+.door-frame {
+  width: 180px;
+  height: 300px;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  perspective: 800px;
+}
+
+@media (min-width: 768px) {
+  .door-frame {
+    width: 260px;
+    height: 440px;
+  }
+}
+
+/* ─── Door Halves ─────────────────────────────── */
+.door-half {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #8B6914 0%,
+    var(--golden) 30%,
+    #c9a84c 50%,
+    var(--golden) 70%,
+    #8B6914 100%
+  );
+  border: 3px solid var(--golden);
+  position: relative;
+  transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.door-left {
+  border-radius: 8px 0 0 8px;
+  transform-origin: left center;
+  border-right: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.door-right {
+  border-radius: 0 8px 8px 0;
+  transform-origin: right center;
+  border-left: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+/* Door ornamental panels */
+.door-half::before {
+  content: '';
+  position: absolute;
+  top: 12%;
+  left: 15%;
+  right: 15%;
+  height: 35%;
+  border: 2px solid rgba(139, 105, 20, 0.5);
+  border-radius: 4px 4px 4px 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 210, 125, 0.15),
+    rgba(139, 105, 20, 0.1)
+  );
+}
+
+.door-half::after {
+  content: '';
+  position: absolute;
+  bottom: 12%;
+  left: 15%;
+  right: 15%;
+  height: 35%;
+  border: 2px solid rgba(139, 105, 20, 0.5);
+  border-radius: 4px 4px 4px 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(139, 105, 20, 0.1),
+    rgba(255, 210, 125, 0.15)
+  );
+}
+
+/* Door handle */
+.door-handle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--golden);
+  box-shadow:
+    0 0 10px var(--golden-glow),
+    0 0 20px rgba(255, 210, 125, 0.2);
+  z-index: 2;
+}
+
+/* Door opening animation */
+.door-frame.opening .door-left {
+  transform: rotateY(-110deg);
+}
+
+.door-frame.opening .door-right {
+  transform: rotateY(110deg);
+}
+
+/* Door shake on wrong tap */
+.door-frame.shaking {
+  animation: doorShake 0.5s ease;
+}
+
+@keyframes doorShake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25%      { transform: translateX(-5px) rotate(-1deg); }
+  75%      { transform: translateX(5px) rotate(1deg); }
+}
+
+/* ─── White Light Flash ───────────────────────── */
+.door-light {
+  position: fixed;
+  inset: -100vw -100vh; /* Extremely large to cover everything during zoom */
+  background: white; /* Pure white flash */
+  opacity: 0;
+  z-index: 50;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+  will-change: opacity;
+}
+
+.door-light.active {
+  opacity: 1;
+}
+
+/* ─── Floating Stars ──────────────────────────── */
+.door-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.door-stars .star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+/* Twinkle animation */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* ── Position & animate 20 stars via nth-child ── */
+.door-stars .star:nth-child(1)  { top: 5%;  left: 10%; animation: twinkle 2.5s ease-in-out infinite 0.0s; }
+.door-stars .star:nth-child(2)  { top: 8%;  left: 85%; animation: twinkle 3.2s ease-in-out infinite 0.5s; }
+.door-stars .star:nth-child(3)  { top: 15%; left: 30%; animation: twinkle 2.8s ease-in-out infinite 1.0s; }
+.door-stars .star:nth-child(4)  { top: 12%; left: 65%; animation: twinkle 3.5s ease-in-out infinite 0.3s; }
+.door-stars .star:nth-child(5)  { top: 22%; left: 50%; animation: twinkle 2.3s ease-in-out infinite 1.5s; }
+.door-stars .star:nth-child(6)  { top: 28%; left: 15%; animation: twinkle 3.0s ease-in-out infinite 0.8s; }
+.door-stars .star:nth-child(7)  { top: 35%; left: 78%; animation: twinkle 2.6s ease-in-out infinite 1.2s; }
+.door-stars .star:nth-child(8)  { top: 42%; left: 5%;  animation: twinkle 3.4s ease-in-out infinite 0.2s; }
+.door-stars .star:nth-child(9)  { top: 48%; left: 92%; animation: twinkle 2.9s ease-in-out infinite 1.8s; }
+.door-stars .star:nth-child(10) { top: 55%; left: 40%; animation: twinkle 3.1s ease-in-out infinite 0.7s; }
+.door-stars .star:nth-child(11) { top: 60%; left: 70%; animation: twinkle 2.4s ease-in-out infinite 1.3s; }
+.door-stars .star:nth-child(12) { top: 65%; left: 22%; animation: twinkle 3.3s ease-in-out infinite 0.4s; }
+.door-stars .star:nth-child(13) { top: 70%; left: 55%; animation: twinkle 2.7s ease-in-out infinite 1.6s; }
+.door-stars .star:nth-child(14) { top: 75%; left: 88%; animation: twinkle 3.6s ease-in-out infinite 0.1s; }
+.door-stars .star:nth-child(15) { top: 80%; left: 35%; animation: twinkle 2.2s ease-in-out infinite 1.9s; }
+.door-stars .star:nth-child(16) { top: 83%; left: 60%; animation: twinkle 3.0s ease-in-out infinite 0.9s; }
+.door-stars .star:nth-child(17) { top: 88%; left: 12%; animation: twinkle 2.5s ease-in-out infinite 1.1s; }
+.door-stars .star:nth-child(18) { top: 90%; left: 80%; animation: twinkle 3.2s ease-in-out infinite 0.6s; }
+.door-stars .star:nth-child(19) { top: 93%; left: 45%; animation: twinkle 2.8s ease-in-out infinite 1.4s; }
+.door-stars .star:nth-child(20) { top: 96%; left: 25%; animation: twinkle 3.4s ease-in-out infinite 0.3s; }
+
+/* Vary star sizes */
+.door-stars .star:nth-child(3n)     { width: 2px; height: 2px; }
+.door-stars .star:nth-child(5n)     { width: 4px; height: 4px; }
+.door-stars .star:nth-child(7n)     { width: 2px; height: 2px; box-shadow: 0 0 4px rgba(255, 255, 255, 0.5); }
+.door-stars .star:nth-child(11n)    { width: 3px; height: 3px; background: rgba(230, 230, 255, 0.9); }
+
+/* ─── Welcome Text ────────────────────────────── */
+.door-text {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--golden);
+  opacity: 0;
+  z-index: 3;
+  text-align: center;
+  text-shadow: 0 0 20px var(--golden-glow);
+  white-space: nowrap;
+  will-change: opacity;
+  transition: opacity 1s ease;
+}
+
+@media (min-width: 768px) {
+  .door-text {
+    font-size: 2rem;
+  }
+}
